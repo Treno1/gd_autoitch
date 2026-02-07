@@ -1,0 +1,16 @@
+services:
+  godot-autobuild:
+    build: .
+    environment:
+      REPO_URL: ${REPO_URL}
+      BRANCH: ${BRANCH:-main}
+      POLL_INTERVAL_SECONDS: ${POLL_INTERVAL_SECONDS:-300}
+      EXPORT_PRESET: ${EXPORT_PRESET:-Web}
+      EXPORT_PATH: ${EXPORT_PATH:-/work/build/web/index.html}
+      ITCH_USER: ${ITCH_USER}
+      ITCH_GAME: ${ITCH_GAME}
+      ITCH_CHANNEL: ${ITCH_CHANNEL}
+      BUTLER_API_KEY: ${BUTLER_API_KEY}
+    volumes:
+      - ./autobuild-data:/work
+    restart: unless-stopped
